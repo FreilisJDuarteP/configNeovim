@@ -736,7 +736,8 @@ do
   local servers = {
     -- clangd = {},
     -- gopls = {},
-    -- pyright = {},
+    pyright = {},
+    ruff = {},
     -- tsc = {},
     --
     -- Some languages (like rust) have entire language plugins that can be useful:
@@ -839,7 +840,7 @@ do
     format_on_save = function(bufnr)
       -- You can specify filetypes to autoformat on save here:
       local enabled_filetypes = {
-        -- python = true,
+        python = true,
         lua = true,
         javascript = true,
         javascriptreact = true,
@@ -878,6 +879,7 @@ do
       json = { 'prettier' },
       yaml = { 'prettier' },
       java = { 'google-java-format' },
+      python = { 'ruff_format', 'ruff_organize_imports' },
     },
   }
 
@@ -983,6 +985,7 @@ do
   local parsers = {
     'bash',
     'c',
+    'cpp',
     'css',
     'diff',
     'html',
@@ -993,6 +996,7 @@ do
     'luadoc',
     'markdown',
     'markdown_inline',
+    'python',
     'query',
     'tsx',
     'typescript',
